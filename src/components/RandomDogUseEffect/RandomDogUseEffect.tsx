@@ -11,7 +11,7 @@ export default function RandomDogUseEffect():JSX.Element {
         setDogImg(message);  
     }
     useEffect(()=>{
-        loadDog
+        loadDog()
     },[])
 
   return (
