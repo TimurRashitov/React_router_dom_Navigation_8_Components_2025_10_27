@@ -1,8 +1,10 @@
 import { useState, type JSX } from "react";
 import style from "./Sandwich.module.css";
+import { useTheme } from "../themeContext/useTheme";
 
 export default function Sandwich(): JSX.Element {
     const [sandwich, setSandwich] = useState<string>("Sandwich : ");
+    const {theme, toggleTheme} = useTheme();
 
     function handleAddBread(): void {
         setSandwich(`${sandwich} Bread 🍞`);
@@ -25,7 +27,7 @@ export default function Sandwich(): JSX.Element {
     }
 
     return (
-        <div className={style.container}>
+        <div className={`${style.container} ${theme === "dark" ? style.dark : style.light}`}>
             <h2>Sandwich</h2>
             
             <img src="https://img.freepik.com/free-photo/panini-sandwich-with-ham-cheese-tomato-arugula-black-slate-background_123827-28322.jpg?semt=ais_hybrid&w=740&q=80" alt="" />
@@ -36,7 +38,9 @@ export default function Sandwich(): JSX.Element {
                 <button type="button" onClick={handleAddBacon} className={style.btn}> Add Bacon </button>
                 <button type="button" onClick={handleAddSalad} className={style.btn}> Add Salad</button>
                 <button type="button" onClick={handleReset} className={style.btn}> Все съесть</button>
-            </div>
+            </div>  
+            <button type="button" className={style.themeToggle} onClick={toggleTheme}>Переключить тему на: {theme === 'dark' ? 'light' : 'dark'} (текущая:{' '}
+        {theme})</button>
 
         </div>
     )

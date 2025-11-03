@@ -5,7 +5,6 @@ import { NavLink } from "react-router-dom"
 export default function NavBar(): JSX.Element {
 
     return (
-        <div>
             <nav className={styles.navigation}>
                 <ul className={styles.list}>
                     <li className={styles.listElement}>
@@ -48,8 +47,12 @@ export default function NavBar(): JSX.Element {
                            RmDogUseEffect
                         </NavLink>
                     </li>
+                     <li className={styles.listElement}>
+                        <NavLink to="products" className={styles.link}>
+                           Products
+                        </NavLink>
+                    </li>
                 </ul>
             </nav>
-        </div>
     )
 }

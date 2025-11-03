@@ -1,0 +1,30 @@
+.div_Products {
+    background-color: azure;
+}
+
+.imageCSS {
+    width: 10%;
+}
+
+.listElement {
+    border: 2px solid gray;
+}
+
+.lightBlue {
+    background-color:azure;
+    color:midnightblue;
+
+}
+
+.yellow {
+    background-color:lightyellow;
+    color:darkslategrey;
+
+}
+
+.btn_toggleTheme {
+    margin: 10px;
+    padding: 10px;
+    border: 2px solid blueviolet;
+    border-radius: 10px;
+}

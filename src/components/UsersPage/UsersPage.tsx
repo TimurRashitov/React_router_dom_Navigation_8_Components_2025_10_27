@@ -3,11 +3,11 @@ import type User from "./types/Users"
 import { Link } from 'react-router-dom';
 
 export default function UsersPage():JSX.Element {
-    const [users, setUser] = useState<User[]>([]);
+    const [users, setUsers] = useState<User[]>([]); 
     async function loadUsers():Promise<void> {
     const res = await fetch("https://fakestoreapi.com/users");
     const arr = await res.json();
-    setUser(arr)    
+    setUsers(arr)    
     }
     useEffect(()=>{
         loadUsers()
@@ -27,7 +27,6 @@ export default function UsersPage():JSX.Element {
                 </li>
             ))}
         </ul>
-      
     </div>
   )
 }
